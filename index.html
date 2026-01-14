@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pregunta Directa</title>
+<style>
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        background: #ffdbe6;
+        margin: 0;
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+    }
+    .btn {
+        padding: 15px 25px;
+        margin: 10px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    #si {
+        background: #ff85c0;
+        color: white;
+    }
+    #no {
+        background: #ccc;
+        position: relative;
+    }
+
+    #mensaje {
+        margin-top: 15px;
+        font-size: 20px;
+        font-weight: bold;
+        min-height: 24px;
+        color: #d63384;
+    }
+
+    #mensaje-final {
+        font-size: 48px;
+        font-weight: bold;
+        color: #d63384;
+        display: none;
+        text-align: center;
+    }
+
+    .corazon-subiendo {
+        position: absolute;
+        bottom: -20px;
+        font-size: 24px;
+        animation: subir 4s linear forwards;
+        color: #ff4d94;
+    }
+
+    @keyframes subir {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-110vh); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1 id="titulo">¿Quieres ser mi novia, Jocee? 🥺💖</h1>
+
+<div id="botones">
+    <button class="btn" id="si" onclick="responderSi()">Sí 🥰</button>
+    <button class="btn" id="no" onmouseover="moverNo()" onclick="moverNo()">No 💔</button>
+</div>
+
+<div id="mensaje"></div>
+
+<div id="mensaje-final">Sabía que dirías que sí ❤️</div>
+
+<script>
+let frases = [
+    "¿Segura? 🤨",
+    "Piénsalo tantito 😳",
+    "si dices que si te compro un helado 🥺",
+    "No seas mala 😭",
+    "Dame chance 💘",
+    "Joceee porfis 🥺",
+    "jocelyn siii 🥺",
+    "ya lo pensaste 🥺",
+    "joceee di que siiiii 🥺",
+];
+
+let index = 0;
+
+function moverNo() {
+    let btnNo = document.getElementById("no");
+    let msg = document.getElementById("mensaje");
+
+    msg.innerText = frases[index];
+    index = (index + 1) % frases.length;
+
+    btnNo.style.top = (Math.random() * 200 - 100) + "px";
+    btnNo.style.left = (Math.random() * 200 - 100) + "px";
+}
+
+function responderSi() {
+    document.getElementById("titulo").remove();
+    document.getElementById("botones").remove();
+    document.getElementById("mensaje").remove();
+
+    document.getElementById("mensaje-final").style.display = "block";
+
+    setInterval(() => {
+        let corazon = document.createElement("div");
+        corazon.classList.add("corazon-subiendo");
+        corazon.innerText = "❤";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.fontSize = (Math.random() * 30 + 20) + "px";
+        document.body.appendChild(corazon);
+        setTimeout(() => corazon.remove(), 4000);
+    }, 200);
+}
+</script>
+
+</body>
+</html>
